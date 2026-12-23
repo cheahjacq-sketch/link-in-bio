@@ -7,9 +7,9 @@
   <!-- The text shown in the browser tab -->
   <title>Jacqueline Cheah</title>
   <!-- Connects this page to the styling file. Raise the v= number whenever style.css changes, so browsers fetch the new one -->
-  <!-- The two fonts: Playfair Display (headline) and Reenie Beanie (handwriting) -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reenie+Beanie&family=Playfair+Display:wght@500;600&display=swap">
-  <link rel="stylesheet" href="style.css?v=6">
+  <!-- The three fonts: Playfair Display (headings), Reenie Beanie (handwriting) and DM Sans (small text) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&family=Reenie+Beanie&family=Playfair+Display:wght@500;600&display=swap">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
   <main>
@@ -51,18 +51,16 @@
           <p>All your tools joined up, so the whole business runs smoother.</p>
         </summary>
         <div class="inside">
-          <p>For example, the tools you already use, all linked:</p>
-          <svg class="web" viewBox="0 0 300 240" role="img" aria-label="Five boxes, all linked to each other: inbox, calendar, invoices, customer list and WhatsApp">
-            <path d="M150 24 L244 96 L216 212 L84 212 L56 96 Z M150 24 L216 212 L56 96 L244 96 L84 212 Z"/>
-            <g>
-              <rect x="95" y="4" width="110" height="40"/><text x="150" y="29">Inbox</text>
-              <rect x="189" y="76" width="110" height="40"/><text x="244" y="101">Calendar</text>
-              <rect x="161" y="192" width="110" height="40"/><text x="216" y="217">Invoices</text>
-              <rect x="29" y="192" width="110" height="40"/><text x="84" y="217">Customer list</text>
-              <rect x="1" y="76" width="110" height="40"/><text x="56" y="101">WhatsApp</text>
-            </g>
+          <p>For example, the tools you already use:</p>
+          <svg class="wheel" viewBox="0 0 300 220" role="img" aria-label="Project hub in the middle, with inbox, calendar, customer list and invoices each linked to it">
+            <path d="M56 24 L150 110 M244 24 L150 110 M56 196 L150 110 M244 196 L150 110"/>
+            <rect x="1" y="4" width="110" height="40"/><text x="56" y="29">Inbox</text>
+            <rect x="189" y="4" width="110" height="40"/><text x="244" y="29">Calendar</text>
+            <rect x="1" y="176" width="110" height="40"/><text x="56" y="201">Customer list</text>
+            <rect x="189" y="176" width="110" height="40"/><text x="244" y="201">Invoices</text>
+            <g class="hub"><rect x="90" y="84" width="120" height="52"/><text x="150" y="115">Project hub</text></g>
           </svg>
-          <p>Your tools pass information to each other, so you don’t have to copy it across.</p>
+          <p>Everything feeds into one home, where all your information lives.</p>
           <a class="button main-button" href="https://wa.me/6598231872?text=Hi,%20I'm%20interested%20in%20system%20design">Chat with me about this</a>
         </div>
       </details>

@@ -151,24 +151,30 @@ h1 {
   font: 16px/24px sans-serif;
 }
 
-/* System diagram: boxes linked as a web */
-.web {
+/* System diagram: a hub in the middle, with each tool joined to it */
+.wheel {
   display: block;
   width: 100%;
   margin: 14px 0;
 }
-.web path {
-  fill: none;
+.wheel path {
   stroke: var(--blue);
 }
-.web rect {
+.wheel rect {
   fill: var(--background);
   stroke: var(--blue);
 }
-.web text {
+.wheel text {
   fill: var(--blue);
   font-size: 15px;
   text-anchor: middle;
+}
+.wheel .hub rect {
+  fill: var(--blue);
+}
+.wheel .hub text {
+  fill: var(--background);
+  font-weight: 600;
 }
 
 /* The one-on-one section */
@@ -187,4 +193,12 @@ h1 {
   margin-top: 4px;
   font-size: 16px;
   font-weight: 400;
+}
+
+/* The smaller text uses a plain font, so it's easy to read on a phone */
+.card p,
+.steps li,
+.wheel text,
+.small-line {
+  font-family: "DM Sans", sans-serif;
 }
