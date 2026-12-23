@@ -16,6 +16,7 @@ main {
   width: 150px;
   height: 150px;
   object-fit: cover;  /* crops the photo to fit, without stretching it */
+  border-radius: 50%; /* makes the photo a circle */
 }
 
 /* Your one line */
