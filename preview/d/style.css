@@ -73,62 +73,27 @@ mark {
   line-height: 1;
   transform: rotate(-2deg);
 }
-/* The portrait card: white frame, photo, then name and Connect */
-.portrait {
-  width: 264px;
-  box-sizing: border-box;
-  margin: 0 auto 16px;
-  padding: 8px;
-  border-radius: 34px;
-  background: #fff;
-  box-shadow: 0 18px 40px -14px rgb(31 30 27 / 0.35), 0 2px 6px rgb(31 30 27 / 0.06);
+.hello {
+  margin: 11px 0 3px;
+  font-size: 34px;
 }
+
+/* The photo: a rounded square with a soft shadow */
 .photo {
   position: relative;
-  height: 166px;
-  overflow: hidden;
-  border-radius: 27px;
+  width: 84px;
+  height: 84px;
+  margin: 0 auto;
 }
-.photo img {         /* bigger than its frame, so the face fills it */
-  position: absolute;
-  left: -38.7%;
-  top: -56%;
-  width: 154.8%;
+.photo img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 24px;
+  object-fit: cover;
+  box-shadow: 0 10px 22px -6px rgb(31 30 27 / 0.4);
 }
-.who {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 8px 0 0 10px;
-}
-.name {
-  font-size: 18px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-}
-.name i {            /* the green dot */
-  display: inline-block;
-  width: 9px;
-  height: 9px;
-  margin-left: 3px;
-  border-radius: 50%;
-  background: #2FA84F;
-}
-.connect {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  box-sizing: border-box;
-  padding: 0 16px 0 18px;
-  border-radius: 99px;
-  background: var(--ink);
-  color: #fff;
-  font-size: 15px;
-  font-weight: 500;
-  text-decoration: none;
-}
-.connect svg { width: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 /* The hanging phone */
 figure {
@@ -182,11 +147,17 @@ main {
   color: var(--sheet);
 }
 .button:focus-visible,
-.connect:focus-visible,
 summary:focus-visible {
   outline: 2px solid var(--blue);
   outline-offset: 3px;
 }
+.talk {
+  margin-top: 15px;
+}
+.talk .button {
+  margin-top: 14px;
+}
+
 /* The squiggly arrow that hints to swipe */
 .swipe {
   display: flex;

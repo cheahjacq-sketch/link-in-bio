@@ -11,22 +11,22 @@
   <!-- The fonts: Playfair Display (big words), DM Sans (small text), Reenie Beanie (handwriting) -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Playfair+Display:wght@400;500&family=Reenie+Beanie&display=swap">
   <!-- The styling file. Raise the v= number whenever style.css changes, so browsers fetch the new one -->
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <main>
-    <!-- 1. Photo card with Connect, and the headline -->
+    <!-- 1. Photo, the hello and the headline -->
     <header>
-      <div class="portrait">
-        <div class="photo"><img src="../../photo.jpg" alt="Photo of Jacqueline Cheah"></div>
-        <div class="who">
-          <span class="name">Jacqueline <i></i></span>
-          <a class="connect" href="https://wa.me/6598231872?text=Hi%20Jacqueline%2C%20I'd%20love%20to%20know%20more%20about%20what%20you%20can%20help%20me%20with." aria-label="Connect with Jacqueline on WhatsApp">Connect
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5"/></svg></a>
-        </div>
-      </div>
+      <div class="photo"><img src="../../photo.jpg" alt="Photo of Jacqueline Cheah"></div>
+      <p class="scribble hello">Hi, I'm Jacqueline</p>
       <h1>Setting up<br> AI so you<br> get your<br> <mark>hours back</mark><br> from the<br> busywork.</h1>
     </header>
+
+    <!-- 2. WhatsApp -->
+    <section class="talk">
+      <p class="scribble">Tell me what’s eating your time</p>
+      <a class="button solid" href="https://wa.me/6598231872">WhatsApp</a>
+    </section>
 
     <!-- Hint to swipe: squiggly arrow that draws itself from right to left, then disappears. Phones only, as computers show both cards -->
     <p class="swipe">
@@ -34,7 +34,7 @@
       <span class="scribble">swipe left</span>
     </p>
 
-    <!-- 2. Services: two cards you can swipe between. "summary" always shows, and the rest appears when it's tapped -->
+    <!-- 3. Services: two cards you can swipe between. "summary" always shows, and the rest appears when it's tapped -->
     <section class="services">
       <details class="card blue">
         <summary>
@@ -106,7 +106,7 @@
       </svg>
     </figure>
 
-    <!-- 3. About Jacqueline, as a chat. "theirs" is the visitor on the left, "mine" is Jacqueline on the right -->
+    <!-- 4. About Jacqueline, as a chat. "theirs" is the visitor on the left, "mine" is Jacqueline on the right -->
     <section class="chat" aria-label="Not a tech person? Me neither.">
       <p class="bubble theirs">But I’m not a tech person</p>
       <p class="bubble mine first">Me neither</p>
@@ -122,7 +122,7 @@
       </a>
     </section>
 
-    <!-- 4. Three beliefs that take turns, with a dial that keeps time -->
+    <!-- 5. Three beliefs that take turns, with a dial that keeps time -->
     <section class="dial">
       <svg viewBox="0 0 100 200" aria-hidden="true">
         <path class="arc" d="M0 14A86 86 0 0 1 0 186"/>
@@ -136,7 +136,7 @@
       </div>
     </section>
 
-    <!-- 5. Substack, as a newsletter clipping taped to the page -->
+    <!-- 6. Substack, as a newsletter clipping taped to the page -->
     <section class="read">
       <h2 class="scribble">New to AI? Start here.</h2>
       <div class="clipping">
