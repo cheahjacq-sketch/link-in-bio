@@ -34,8 +34,10 @@ main {
   margin: 16px 0 8px;
   color: var(--orange);
   font-family: "Reenie Beanie", cursive;
-  font-size: 42px;
+  font-size: 48px;
   font-weight: 400;
+  letter-spacing: -0.06em;  /* brings the letters closer together */
+  word-spacing: -0.1em;
   line-height: 1;
   transform: rotate(-3deg);  /* a slight tilt, like real handwriting */
 }
