@@ -21,7 +21,7 @@ body {
 main {
   max-width: 400px;   /* never wider than this */
   margin: 0 auto;     /* "auto" centres it left to right */
-  padding: 22px 24px 48px;
+  padding: 16px 24px 48px;
 }
 
 /* The big magazine words */
@@ -35,7 +35,8 @@ h1, h2, .belief {
   text-wrap: balance;  /* keeps the lines a similar length */
 }
 h1 {
-  font-size: clamp(33px, 9.8vw, 44px);
+  font-size: clamp(37px, 11.76vw, 53px);
+  line-height: 1;
 }
 h2 {
   font-size: clamp(29px, 9vw, 34px);
@@ -73,15 +74,15 @@ mark {
   transform: rotate(-2deg);
 }
 .hello {
-  margin: 16px 0 6px;
+  margin: 11px 0 3px;
   font-size: 34px;
 }
 
 /* The photo: a rounded square with a soft shadow */
 .photo {
   position: relative;
-  width: 96px;
-  height: 96px;
+  width: 84px;
+  height: 84px;
   margin: 0 auto;
 }
 .photo img {
@@ -89,7 +90,7 @@ mark {
   display: block;
   width: 100%;
   height: 100%;
-  border-radius: 27px;
+  border-radius: 24px;
   object-fit: cover;
   box-shadow: 0 10px 22px -6px rgb(31 30 27 / 0.4);
 }
@@ -139,7 +140,7 @@ summary:focus-visible {
   outline-offset: 3px;
 }
 .talk {
-  margin-top: 20px;
+  margin-top: 15px;
 }
 .talk .button {
   margin-top: 14px;
@@ -149,9 +150,9 @@ summary:focus-visible {
 .swipe {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: center;
   gap: 10px;
-  margin-top: 26px;
+  margin-top: 20px;
 }
 .swipe svg {
   width: 104px;
@@ -160,6 +161,23 @@ summary:focus-visible {
   stroke-width: 2.4;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+.swipe .tail {
+  stroke-dasharray: 1 2;
+  animation: tail 3.2s ease-in-out infinite;
+}
+.swipe .head {
+  animation: head 3.2s ease-out infinite;
+}
+@keyframes tail {    /* draws in from the right, waits, then runs off to the left */
+  0% { stroke-dashoffset: 1.03; }
+  35%, 62% { stroke-dashoffset: 0; }
+  85%, 100% { stroke-dashoffset: -1.03; }
+}
+@keyframes head {
+  0%, 31% { opacity: 0; }
+  38%, 82% { opacity: 1; }
+  90%, 100% { opacity: 0; }
 }
 .swipe .scribble {
   margin: 0;
@@ -382,7 +400,7 @@ details[open] summary::after {
 
 /* No movement for people who have asked their phone for less of it */
 @media (prefers-reduced-motion: reduce) {
-  .steps::after, .drift, .typing i { animation: none; }
+  .steps::after, .drift, .typing i, .swipe .tail, .swipe .head { animation: none; }
 }
 
 /* On a computer there's room for both cards side by side */

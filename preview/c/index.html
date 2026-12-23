@@ -11,7 +11,7 @@
   <!-- The fonts: Playfair Display (big words), DM Sans (small text), Reenie Beanie (handwriting) -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Playfair+Display:wght@400;500&family=Reenie+Beanie&display=swap">
   <!-- The styling file. Raise the v= number whenever style.css changes, so browsers fetch the new one -->
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <main>
@@ -28,9 +28,9 @@
       <a class="button solid" href="https://wa.me/6598231872">WhatsApp</a>
     </section>
 
-    <!-- Hint to swipe: squiggly arrow pointing left. Phones only, as computers show both cards -->
+    <!-- Hint to swipe: squiggly arrow that draws itself from right to left, then disappears. Phones only, as computers show both cards -->
     <p class="swipe">
-      <svg viewBox="0 0 110 36" aria-hidden="true"><path d="M106 15C97 5 88 7 86 17S76 31 69 19 57 7 52 18 43 30 35 21 20 13 6 19M19 7C14 11 10 15 5 19 10 22 16 26 21 31"/></svg>
+      <svg viewBox="0 0 110 36" aria-hidden="true"><path d="M106 15C97 5 88 7 86 17S76 31 69 19 57 7 52 18 43 30 35 21 20 13 6 19" class="tail" pathLength="1"/><path class="head" d="M19 7C14 11 10 15 5 19 10 22 16 26 21 31"/></svg>
       <span class="scribble">swipe left</span>
     </p>
 
