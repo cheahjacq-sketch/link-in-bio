@@ -50,6 +50,16 @@ h1 {
   text-wrap: balance;  /* keeps the lines a similar length */
 }
 
+/* The handwritten line above the WhatsApp button */
+.scribble {
+  margin: 0;
+  color: var(--orange);
+  font-family: "Reenie Beanie", cursive;
+  font-size: clamp(24px, 7.4vw, 30px);  /* shrinks a little on small phones, to stay on one line */
+  line-height: 1;
+  transform: rotate(-2deg);
+}
+
 /* Every button */
 .button {
   display: block;     /* puts each button on its own row */
