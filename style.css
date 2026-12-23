@@ -164,6 +164,14 @@ h1 {
   font: 16px/24px sans-serif;
 }
 
+/* The lines in the "Get to know me" card */
+.about {
+  padding-bottom: 20px;
+}
+.about p + p {
+  margin-top: 8px;
+}
+
 /* System diagram: a hub in the middle, with each tool joined to it */
 .wheel {
   display: block;
