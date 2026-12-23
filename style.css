@@ -52,12 +52,13 @@ h1 {
   text-wrap: balance;  /* keeps the lines a similar length */
 }
 
-/* The handwritten line above the WhatsApp button */
+/* The handwritten lines above the WhatsApp and one-on-one buttons */
 .scribble {
   margin: 0;
   color: var(--orange);
   font-family: "Reenie Beanie", cursive;
   font-size: clamp(24px, 7.4vw, 30px);  /* shrinks a little on small phones, to stay on one line */
+  font-weight: 400;
   line-height: 1;
   transform: rotate(-2deg);
 }
@@ -192,11 +193,6 @@ h1 {
 /* The one-on-one section */
 .one-on-one {
   margin: 36px 0;
-}
-.one-on-one h2 {
-  margin: 0;
-  font-size: 22px;
-  font-weight: 600;
 }
 
 /* The short line under a button's name */
