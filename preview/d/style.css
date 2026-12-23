@@ -95,38 +95,29 @@ mark {
   box-shadow: 0 10px 22px -6px rgb(31 30 27 / 0.4);
 }
 
-/* The hanging phone */
+/* The drawings */
 figure {
-  position: relative;
-  z-index: -1;       /* so the cord comes from behind the cards */
-  margin: -4px 0 0;
+  margin: 60px 0 0;
 }
-main {
-  position: relative;
-  z-index: 0;
-}
-.hang {
+.doodle {
   display: block;
-  width: 280px;
-  margin: 0 auto;
+  width: 100%;
   overflow: visible;
+}
+.doodle path, .doodle circle {
   fill: none;
-  stroke: var(--blue);
-  stroke-width: 2.2;
+  stroke: var(--ink);
+  stroke-width: 1.7;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.hang .cord { stroke: var(--orange); }
-.hang .handset path { fill: var(--page); }
-.hang .handset .shine { fill: none; }
-.sway {
-  transform-origin: 150px -34px;
-  animation: sway 5s ease-in-out infinite alternate;
-}
-@keyframes sway {
-  from { transform: rotate(-2.5deg); }
-  to { transform: rotate(2.5deg); }
-}
+.doodle .paper, .doodle .paper path { fill: var(--page); }
+.doodle .ink { fill: var(--ink); }
+.doodle .dots { stroke-width: 4.5; }
+.doodle .alert { fill: var(--orange); }
+.doodle .paper .sticky { fill: var(--yellow); }
+.doodle .days { stroke-width: 2.6; }
+.doodle .busy { stroke: var(--orange); }
 
 /* Buttons: pill shaped, with a thin outline or solid blue */
 .button {
@@ -381,7 +372,6 @@ details[open] summary::after {
 /* On a computer there's room for both cards side by side */
 @media (min-width: 800px) {
   .swipe { display: none; }
-  .hang { transform: translateX(80px); }   /* hangs from a card, not the gap */
   .services {
     width: 720px;
     margin-top: 48px;
@@ -392,15 +382,12 @@ details[open] summary::after {
   .card { flex: 1; }
 }
 
-/* The chat, on its own pale blue card */
+/* The chat */
 .chat {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  margin-top: 14px;
-  padding: 24px 16px 16px;
-  border-radius: 32px;
-  background: #D9E5FC;     /* pale blue */
+  margin-top: 64px;
 }
 .bubble {
   box-sizing: border-box;
@@ -413,7 +400,8 @@ details[open] summary::after {
 .theirs {
   align-self: flex-start;
   border-bottom-left-radius: 6px;
-  background: var(--yellow);
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgb(31 30 27 / 0.1);
 }
 .mine {
   align-self: flex-end;
@@ -452,7 +440,7 @@ details[open] summary::after {
   padding: 6px 6px 6px 16px;
   border-radius: 99px;
   background: #fff;
-  box-shadow: 0 8px 20px -8px rgb(36 86 214 / 0.45);
+  border: 1.5px solid var(--blue);
   color: #5F5C55;
   text-align: left;
   text-decoration: none;
@@ -464,62 +452,58 @@ details[open] summary::after {
 .wa-bubble { fill: none; stroke: #1FA855; stroke-width: 1.8; stroke-linejoin: round; }
 .wa-phone { fill: #1FA855; }
 .send {
+  position: relative;
+  overflow: hidden;
   width: 46px;
   height: 46px;
   border-radius: 50%;
-  animation: pulse 2.2s ease-out infinite;
+  background: var(--blue);
 }
-.send circle { fill: var(--orange); }
+.send i {            /* the soft yellow blob, drifting like a lava lamp */
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--yellow) 25%, rgb(251 227 122 / 0.55) 55%, transparent);
+  transform: translate(-13px, 17px);
+  animation: lava 11s ease-in-out infinite;
+}
+@keyframes lava {
+  0%, 100% { transform: translate(-13px, 17px) scale(1, 0.9); }
+  25% { transform: translate(-19px, -3px) scale(0.75, 1.15); }
+  50% { transform: translate(5px, -21px) scale(1.1, 0.8); }
+  75% { transform: translate(20px, 5px) scale(0.8, 1.1); }
+}
+.send svg {
+  position: relative;
+  display: block;
+}
 .send path {
   fill: none;
   stroke: #fff;
-  stroke-width: 2.6;
+  stroke-width: 2.8;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-@keyframes pulse {
-  0% { box-shadow: 0 0 0 0 rgb(217 74 34 / 0.5); }
-  70%, 100% { box-shadow: 0 0 0 11px rgb(217 74 34 / 0); }
-}
 
-/* The beliefs. One full turn of the dial is 15 seconds, 5 for each */
-.dial {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  margin: 64px 0 0 -24px;
-}
-.dial svg {
-  flex: none;
-  width: 88px;
-  overflow: visible;
-}
-.arc, .ticks { fill: none; stroke: var(--blue); stroke-width: 1.6; stroke-linecap: round; }
-.ticks { opacity: 0.5; }
-.hand {
-  fill: var(--orange);
-  transform: rotate(-45deg);
-  transform-origin: 0 100px;
-  animation: hand 15s ease-in-out infinite;
-}
-@keyframes hand {
-  0%, 30% { transform: rotate(-45deg); }
-  34%, 63% { transform: rotate(0deg); }
-  67%, 96% { transform: rotate(45deg); }
-  100% { transform: rotate(-45deg); }
+/* The end of the page. Three quotes, five seconds each */
+.read {
+  margin-top: 80px;
+  text-align: left;
 }
 .quotes {
   display: grid;
-  align-items: center;
-  text-align: left;
+  align-items: end;
 }
 .quotes p {
   grid-area: 1 / 1;  /* all three sit in the same spot */
-  color: var(--blue);
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: clamp(25px, 7.7vw, 32px);
-  letter-spacing: -0.02em;
-  line-height: 1.14;
+  color: var(--orange);
+  font-family: "Reenie Beanie", cursive;
+  font-size: clamp(34px, 10.3vw, 42px);
+  line-height: 0.92;
+  text-wrap: balance;
   animation: quote 15s linear infinite;
 }
 .quotes p:nth-child(2) { opacity: 0; animation-delay: -10s; }
@@ -529,68 +513,86 @@ details[open] summary::after {
   32%, 98% { opacity: 0; }
   100% { opacity: 1; }
 }
+.count {
+  display: flex;
+  gap: 8px;
+  margin-top: 18px;
+}
+.count i {           /* the dot for the quote that's showing is solid */
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--orange);
+  opacity: 0.25;
+  animation: count 15s linear infinite;
+}
+.count i:nth-child(1) { opacity: 1; }
+.count i:nth-child(2) { animation-delay: -10s; }
+.count i:nth-child(3) { animation-delay: -5s; }
+@keyframes count {
+  0%, 31% { opacity: 1; }
+  33%, 98% { opacity: 0.25; }
+  100% { opacity: 1; }
+}
 
-/* The newsletter clipping */
-.read { margin-top: 64px; }
-.read .scribble { font-size: clamp(33px, 10.4vw, 42px); }
-.clipping {
+/* The Hours Back Club, stacked as tall as it goes */
+.club {
   position: relative;
-  margin: 28px 8px 0;
-  filter: drop-shadow(0 10px 14px rgb(31 30 27 / 0.2));
-  transform: rotate(-2.5deg);
+  margin-top: 56px;
 }
-.tape {
-  position: absolute;
-  z-index: 1;
-  left: calc(50% - 54px);
-  top: -14px;
-  width: 108px;
-  height: 28px;
-  background: repeating-linear-gradient(115deg, rgb(255 255 255 / 0.35) 0 5px, transparent 5px 12px) rgb(251 220 95 / 0.88);
-  transform: rotate(3.5deg);
-}
-.paper-cut {
-  padding: 32px 20px 38px;
-  background: var(--sheet);
-  clip-path: polygon(0 0, 100% 0, 100.0% calc(100% - 14px), 96.2% calc(100% - 13px), 92.3% calc(100% - 14px), 88.5% calc(100% - 13px), 84.6% calc(100% - 5px), 80.8% calc(100% - 8px), 76.9% calc(100% - 9px), 73.1% calc(100% - 13px), 69.2% calc(100% - 5px), 65.4% calc(100% - 3px), 61.5% calc(100% - 5px), 57.7% calc(100% - 5px), 53.8% calc(100% - 16px), 50.0% calc(100% - 3px), 46.2% calc(100% - 16px), 42.3% calc(100% - 11px), 38.5% calc(100% - 5px), 34.6% calc(100% - 11px), 30.8% calc(100% - 9px), 26.9% calc(100% - 1px), 23.1% calc(100% - 9px), 19.2% calc(100% - 8px), 15.4% calc(100% - 14px), 11.5% calc(100% - 3px), 7.7% calc(100% - 16px), 3.8% calc(100% - 3px), 0.0% calc(100% - 5px));
-}
-.masthead {
-  padding-bottom: 8px;
-  border-bottom: 3px double var(--ink);
+.club h2 {
+  margin: 0 0 0 -4px;
+  padding-bottom: 0.94em;  /* room for the stretch below */
   font-family: "Playfair Display", Georgia, serif;
-  font-size: clamp(21px, 7.4vw, 32px);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-  white-space: nowrap;
+  font-size: clamp(94px, 30.8vw, 136px);
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: 0.815;
+  transform: scaleY(1.22);   /* makes the letters taller */
+  transform-origin: 0 0;
 }
-.strap {
-  padding: 8px 0;
-  border-bottom: 1px solid var(--ink);
-  font-size: 15px;
+.badge {
+  position: absolute;
+  right: -6px;
+  top: -20px;
+  width: clamp(106px, 33vw, 140px);
+  transform: rotate(9deg);
 }
-.columns {           /* coffee cup between two columns of pretend print */
-  display: grid;
-  grid-template-columns: 1fr 76px 1fr;
-  gap: 14px;
-  align-items: center;
-  margin-top: 16px;
-}
-.columns i {
-  height: 66px;
-  background: repeating-linear-gradient(rgb(31 30 27 / 0.26) 0 2px, transparent 2px 9px);
-}
-.cup {
-  width: 76px;
+.badge svg {
+  display: block;
+  overflow: visible;
   fill: none;
-  stroke: var(--ink);
-  stroke-width: 1.8;
+  stroke: var(--blue);
+  stroke-width: 1.7;
   stroke-linecap: round;
-  stroke-linejoin: round;
 }
-.cup path:first-child { fill: none; }
-.read .button { margin-top: 30px; }
-.read .small { margin-top: 10px; font-size: 14px; }
+.badge span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  color: var(--blue);
+  font-family: "Reenie Beanie", cursive;
+  font-size: clamp(24px, 7.5vw, 31px);
+  line-height: 0.72;
+  text-align: center;
+}
+.mono {
+  font-family: "DM Mono", ui-monospace, Menlo, monospace;
+  font-size: clamp(14px, 4vw, 16px);
+  line-height: 1.55;
+}
+.join {
+  display: flex;     /* the whole line can be tapped */
+  gap: 10px;
+  margin-top: 6px;
+  padding: 12px 0;
+  color: var(--blue);
+  text-decoration: none;
+}
+.join u { text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.join:active { opacity: 0.7; }
+.join:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 
 /* Very small phones: keep the chat button on one line */
 @media (max-width: 359px) {
@@ -600,5 +602,5 @@ details[open] summary::after {
 
 /* No movement for people who have asked their phone for less of it */
 @media (prefers-reduced-motion: reduce) {
-  .steps::after, .typing i, .swipe .tail, .swipe .head, .sway, .send, .hand, .quotes p { animation: none; }
+  .steps::after, .typing i, .swipe .tail, .swipe .head, .send i, .quotes p, .count i { animation: none; }
 }
