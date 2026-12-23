@@ -73,16 +73,11 @@ mark {
   line-height: 1;
   transform: rotate(-2deg);
 }
-.hello {
-  margin: 0 0 10px;
-  font-size: 34px;
-}
-
 /* The portrait card: white frame, photo, then name and Connect */
 .portrait {
   width: 264px;
   box-sizing: border-box;
-  margin: 0 auto 20px;
+  margin: 0 auto 16px;
   padding: 8px;
   border-radius: 34px;
   background: #fff;
@@ -90,15 +85,15 @@ mark {
 }
 .photo {
   position: relative;
-  height: 283px;
+  height: 166px;
   overflow: hidden;
   border-radius: 27px;
 }
 .photo img {         /* bigger than its frame, so the face fills it */
   position: absolute;
-  left: -57.8%;
-  top: -29.4%;
-  width: 187.5%;
+  left: -38.7%;
+  top: -56%;
+  width: 154.8%;
 }
 .who {
   display: flex;
@@ -192,13 +187,6 @@ summary:focus-visible {
   outline: 2px solid var(--blue);
   outline-offset: 3px;
 }
-.talk {
-  margin-top: 15px;
-}
-.talk .button {
-  margin-top: 14px;
-}
-
 /* The squiggly arrow that hints to swipe */
 .swipe {
   display: flex;
