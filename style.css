@@ -170,3 +170,21 @@ h1 {
   font-size: 15px;
   text-anchor: middle;
 }
+
+/* The one-on-one section */
+.one-on-one {
+  margin: 36px 0;
+}
+.one-on-one h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+/* The short line under a button's name */
+.small-line {
+  display: block;
+  margin-top: 4px;
+  font-size: 16px;
+  font-weight: 400;
+}
