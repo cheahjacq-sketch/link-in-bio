@@ -52,7 +52,7 @@ h1 {
   text-wrap: balance;  /* keeps the lines a similar length */
 }
 
-/* The handwritten lines above the WhatsApp and one-on-one buttons */
+/* The handwritten lines below your headline */
 .scribble {
   margin: 0;
   color: var(--orange);
@@ -164,14 +164,6 @@ h1 {
   font: 16px/24px sans-serif;
 }
 
-/* The lines in the "Get to know me" card */
-.about {
-  padding-bottom: 20px;
-}
-.about p + p {
-  margin-top: 8px;
-}
-
 /* System diagram: a hub in the middle, with each tool joined to it */
 .wheel {
   display: block;
@@ -198,23 +190,24 @@ h1 {
   font-weight: 600;
 }
 
-/* The one-on-one section */
-.one-on-one {
-  margin: 36px 0;
+/* The open sections below the cards */
+.note {
+  margin: 40px 0;
 }
-
-/* The short line under a button's name */
-.small-line {
-  display: block;
-  margin-top: 4px;
+.note p {
+  margin: 12px 0 0;
   font-size: 16px;
-  font-weight: 400;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.note .button {
+  margin-top: 16px;
 }
 
 /* The smaller text uses a plain font, so it's easy to read on a phone */
 .card p,
 .steps li,
 .wheel text,
-.small-line {
+.note p {
   font-family: "DM Sans", sans-serif;
 }
