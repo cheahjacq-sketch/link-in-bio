@@ -1,14 +1,24 @@
+/* The colours, kept in one place so they're easy to swap */
+:root {
+  --background: #F3EFE6;  /* warm off-white */
+  --blue: #2456D6;        /* cobalt */
+  --orange: #E0532B;      /* used only for the handwriting */
+}
+
 /* The whole page */
 body {
-  font-family: sans-serif;
+  margin: 0;
+  background: var(--background);
+  color: var(--blue);
+  font-family: "Playfair Display", Georgia, serif;
   text-align: center;
 }
 
 /* The column that holds everything */
 main {
   max-width: 400px;   /* never wider than this */
-  margin: 40px auto;  /* "auto" centres it left to right */
-  padding: 0 20px;    /* space at the sides on phones */
+  margin: 0 auto;     /* "auto" centres it left to right */
+  padding: 48px 24px;
 }
 
 /* Your photo */
@@ -19,17 +29,49 @@ main {
   border-radius: 50%; /* makes the photo a circle */
 }
 
+/* The handwritten hello */
+.hello {
+  margin: 16px 0 8px;
+  color: var(--orange);
+  font-family: "Caveat", cursive;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1;
+  transform: rotate(-3deg);  /* a slight tilt, like real handwriting */
+}
+
 /* Your one line */
 h1 {
-  font-size: 20px;
+  margin: 0 0 32px;
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;  /* keeps the lines a similar length */
 }
 
 /* Every button */
 .button {
   display: block;     /* puts each button on its own row */
   margin: 12px 0;
-  padding: 14px;
-  border: 1px solid black;
-  color: black;
+  padding: 15px;
+  border: 1.5px solid var(--blue);
+  color: var(--blue);
+  font-size: 18px;
+  font-weight: 600;
   text-decoration: none;  /* removes the link underline */
+}
+
+/* WhatsApp is filled in, and the others fill in when pointed at */
+.main-button,
+.button:hover,
+.button:focus-visible {
+  background: var(--blue);
+  color: var(--background);
+}
+
+/* Shows which button is selected when using a keyboard */
+.button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
 }
