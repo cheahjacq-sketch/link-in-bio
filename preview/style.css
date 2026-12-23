@@ -170,33 +170,12 @@ summary:focus-visible {
   margin-top: 14px;
 }
 
-/* The squiggly arrow that hints to swipe */
-.swipe {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 10px;
-  margin-top: 44px;
-}
-.swipe svg {
-  width: 104px;
-  fill: none;
-  stroke: var(--orange);
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.swipe .scribble {
-  margin: 0;
-  font-size: 30px;
-}
-
 /* Services: a row of cards you swipe sideways */
 .services {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  margin: 12px -24px 0;      /* lets the row reach the screen edges */
+  margin: 48px -24px 0;      /* lets the row reach the screen edges */
   padding: 4px 24px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;  /* stops neatly on each card */
@@ -385,10 +364,8 @@ details[open] summary::after {
 
 /* On a computer there's room for both cards side by side */
 @media (min-width: 800px) {
-  .swipe { display: none; }
   .services {
     width: 720px;
-    margin-top: 48px;
     margin-left: calc(50% - 360px);
     margin-right: 0;
     padding: 4px 0;
