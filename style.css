@@ -75,3 +75,98 @@ h1 {
   outline: 2px solid var(--blue);
   outline-offset: 3px;
 }
+
+/* The service cards that open when tapped */
+.card {
+  margin: 12px 0;
+  border: 1.5px solid var(--blue);
+}
+
+/* The part of the card that always shows */
+.card summary {
+  position: relative;
+  padding: 18px 44px;
+  cursor: pointer;
+  list-style: none;  /* hides the browser's own little arrow */
+  -webkit-tap-highlight-color: transparent;  /* no pale flash when tapped */
+}
+.card summary::-webkit-details-marker {
+  display: none;     /* the same, for iPhones */
+}
+.card summary:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* The + that becomes a − when the card is open */
+.card summary::after {
+  content: "+";
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  font: 24px/1 sans-serif;
+}
+.card[open] summary::after {
+  content: "−";
+}
+
+.card h2 {
+  margin: 0 0 6px;
+  font-size: 22px;
+  font-weight: 600;
+}
+.card p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+/* The part that opens */
+.inside {
+  padding: 0 18px 6px;
+}
+
+/* Workflow diagram: boxes in a straight line */
+.steps {
+  margin: 14px 0;
+  padding: 0;
+  list-style: none;
+}
+.steps li {
+  padding: 10px;
+  border: 1px solid var(--blue);
+  font-size: 15px;
+}
+.steps li + li {
+  position: relative;
+  margin-top: 24px;
+}
+.steps li + li::before {
+  content: "↓" / "";  /* the arrow between boxes, not read aloud */
+  position: absolute;
+  top: -24px;
+  left: 0;
+  right: 0;
+  font: 16px/24px sans-serif;
+}
+
+/* System diagram: boxes linked as a web */
+.web {
+  display: block;
+  width: 100%;
+  margin: 14px 0;
+}
+.web path {
+  fill: none;
+  stroke: var(--blue);
+}
+.web rect {
+  fill: var(--background);
+  stroke: var(--blue);
+}
+.web text {
+  fill: var(--blue);
+  font-size: 15px;
+  text-anchor: middle;
+}

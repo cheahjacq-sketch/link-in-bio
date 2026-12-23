@@ -9,7 +9,7 @@
   <!-- Connects this page to the styling file. Raise the v= number whenever style.css changes, so browsers fetch the new one -->
   <!-- The two fonts: Playfair Display (headline) and Reenie Beanie (handwriting) -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reenie+Beanie&family=Playfair+Display:wght@500;600&display=swap">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
   <main>
@@ -20,14 +20,55 @@
     <p class="hello">Hi, I'm Jacqueline</p>
     <h1>Setting up AI so you get your hours back from the busywork.</h1>
 
-    <!-- 3. Buttons. The web address inside href="..." is where each one goes. -->
-    <nav>
+    <!-- 3. Buttons and service cards. The address inside href="..." is where each one goes. -->
+    <div>
       <a class="button main-button" href="https://wa.me/6598231872">WhatsApp</a>
-      <!-- %20 means "space" in a web address. The text is a ready-written message. -->
-      <a class="button" href="https://wa.me/6598231872?text=Hi,%20I'm%20interested%20in%20workflow%20design">Workflow design</a>
-      <a class="button" href="https://wa.me/6598231872?text=Hi,%20I'm%20interested%20in%20system%20design">System design</a>
+
+      <!-- A card: "summary" always shows, and the rest appears when it's tapped -->
+      <details class="card">
+        <summary>
+          <h2>Workflow design</h2>
+          <p>One task, set up end to end, so it runs without you.</p>
+        </summary>
+        <div class="inside">
+          <p>For example, customer questions in your inbox:</p>
+          <ol class="steps">
+            <li>Customer asks how to wash a fabric</li>
+            <li>AI checks your inbox, twice a day</li>
+            <li>It drafts a reply from your product info</li>
+            <li>You get a ping: “5 drafts waiting”</li>
+            <li>You approve and send</li>
+          </ol>
+          <p>Includes your product knowledge hub, plus the AI’s instructions and limits. All tested before handover.</p>
+          <!-- %20 means "space" in a web address. The text is a ready-written message. -->
+          <a class="button main-button" href="https://wa.me/6598231872?text=Hi,%20I'm%20interested%20in%20workflow%20design">Chat with me about this</a>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary>
+          <h2>System design</h2>
+          <p>All your tools joined up, so the whole business runs smoother.</p>
+        </summary>
+        <div class="inside">
+          <p>For example, the tools you already use, all linked:</p>
+          <svg class="web" viewBox="0 0 300 240" role="img" aria-label="Five boxes, all linked to each other: inbox, calendar, invoices, customer list and WhatsApp">
+            <path d="M150 24 L244 96 L216 212 L84 212 L56 96 Z M150 24 L216 212 L56 96 L244 96 L84 212 Z"/>
+            <g>
+              <rect x="95" y="4" width="110" height="40"/><text x="150" y="29">Inbox</text>
+              <rect x="189" y="76" width="110" height="40"/><text x="244" y="101">Calendar</text>
+              <rect x="161" y="192" width="110" height="40"/><text x="216" y="217">Invoices</text>
+              <rect x="29" y="192" width="110" height="40"/><text x="84" y="217">Customer list</text>
+              <rect x="1" y="76" width="110" height="40"/><text x="56" y="101">WhatsApp</text>
+            </g>
+          </svg>
+          <p>Your tools pass information to each other, so you don’t have to copy it across.</p>
+          <a class="button main-button" href="https://wa.me/6598231872?text=Hi,%20I'm%20interested%20in%20system%20design">Chat with me about this</a>
+        </div>
+      </details>
+
       <a class="button" href="https://thehoursbackclub.substack.com">Substack</a>
-    </nav>
+    </div>
   </main>
 </body>
 </html>
