@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Test page: asks search engines not to list it -->
+  <meta name="robots" content="noindex">
+  <!-- Makes the page fit phone screens -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The text shown in the browser tab -->
+  <title>Jacqueline Cheah</title>
+  <!-- The fonts: Playfair Display (big words), DM Sans (small text), Reenie Beanie (handwriting), Special Elite (typewriter) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Playfair+Display:wght@400;500&family=Reenie+Beanie&family=Special+Elite&display=swap">
+  <!-- The styling file. Raise the v= number whenever style.css changes, so browsers fetch the new one -->
+  <link rel="stylesheet" href="style.css?v=15">
+</head>
+<body>
+  <main>
+    <!-- 1. Photo as a postage stamp, the hello and the headline -->
+    <header>
+      <div class="stamp-wrap">
+        <div class="stamp"><div class="stamp-photo"><img src="../photo.jpg" alt="Photo of Jacqueline Cheah"></div></div>
+        <svg class="postmark" viewBox="0 0 90 40" aria-hidden="true">
+          <path d="M2 8q7-6 14 0t14 0 14 0 14 0 14 0 14 0M2 18q7-6 14 0t14 0 14 0 14 0 14 0 14 0M2 28q7-6 14 0t14 0 14 0 14 0 14 0 14 0"/>
+        </svg>
+      </div>
+      <p class="scribble hello">Hi, I'm Jacqueline</p>
+      <h1>Setting up AI so you get your <mark>hours back</mark> from the busywork.</h1>
+    </header>
+
+    <!-- 2. WhatsApp -->
+    <section class="talk">
+      <p class="scribble">Tell me what’s eating your time</p>
+      <a class="button solid" href="https://wa.me/6598231872">WhatsApp</a>
+    </section>
+
+    <!-- Drawing: buried under chat bubbles -->
+    <figure>
+      <svg class="doodle" viewBox="0 0 320 190" role="img" aria-label="Drawing of a person lying flat under a big pile of chat messages">
+        <path d="M8 178q80-3 152 0t152-1"/>
+        <!-- legs and shoes -->
+        <path d="M214 160q34-6 62-2M214 172q34-2 60-1"/>
+        <path d="M275 172q2-12-1-24 11-4 13 4 1 12-2 21zM272 174q14 4 22 1 3-9-2-16"/>
+        <!-- arm -->
+        <path d="M92 166q-26 10-46 7M46 173q-9-4-14 0M46 173q-10 0-13 4"/>
+        <!-- head and hair -->
+        <path class="ink" d="M53 141q3-17 21-16 19 2 19 21l-3 16q-5-22-20-25-9 6-17 4z"/>
+        <path class="paper" d="M54 143q8 2 16-4 14 4 18 20-5 12-18 12-16-1-17-17z"/>
+        <path class="ink" d="M76 126q-3-13 8-14 11 1 8 12-2 6-10 5z"/>
+        <path d="M58 153l6 1M72 154l6-1M64 164q4-3 8 0"/>
+        <!-- the pile of messages -->
+        <g class="paper">
+          <path d="M92 142q0-9 9-9l70-1q9 0 9 9v24q0 9-9 9l-52 1-12 9 1-9h-7q-9 0-9-9z"/>
+          <path d="M168 146q0-9 9-9h48q9 0 9 9v20q0 9-9 9h-48q-9 0-9-9z"/>
+          <path d="M112 106q0-9 9-9l62 1q9 0 9 9v20q0 9-9 9h-6l2 10-13-10h-45q-9 0-9-9z"/>
+          <path d="M182 112q0-9 9-9l36-1q9 0 9 9v22q0 9-9 9h-36q-9 0-9-9z"/>
+          <path d="M98 78q-1-9 8-10l44-4q9-1 10 8l2 18q1 9-8 10l-29 3-11 9-1-8-4 0q-9 1-10-8z"/>
+          <path d="M156 72q1-9 10-8l52 5q9 1 8 10l-2 19q-1 9-10 8l-8-1 1 9-12-10-32-3q-9-1-8-10z"/>
+          <path d="M130 38q1-9 10-8l38 3q9 1 8 10l-1 15q-1 9-10 8l-18-1-12 8 1-9-9-1q-9-1-8-10z"/>
+        </g>
+        <!-- what the messages say -->
+        <path d="M106 147l50-1M106 158l34 0M125 111l48 0M125 121l30 0M170 80l42 4M169 90l24 2M181 150l38 0M181 160l22 0"/>
+        <path class="dots" d="M118 86l0 0M130 85l0 0M142 84l0 0M199 122l0 0M209 122l0 0M219 122l0 0"/>
+        <path d="M152 42q5-6 10 0 1 5-5 8l0 3"/><path class="dots" d="M157 59l0 0"/>
+        <!-- more on the way -->
+        <path d="M88 46l-12-8M110 30l-7-13M206 34l9-12M234 54l14-6"/>
+        <circle class="alert" cx="185" cy="33" r="7"/>
+      </svg>
+    </figure>
+
+    <!-- 3. Services: two cards you can swipe between. "summary" always shows, and the rest appears when it's tapped -->
+    <section class="services">
+      <details class="card blue">
+        <summary>
+          <span class="label">01</span>
+          <span class="words">
+            <h2>Workflow design</h2>
+            <p>One task, set up end to end, so it runs without you.</p>
+          </span>
+        </summary>
+        <div class="inside">
+          <div class="panel">
+          <p>For example, customer questions in your inbox:</p>
+          <ol class="steps">
+            <li>Customer asks how to wash a fabric</li>
+            <li>AI checks your inbox, twice a day</li>
+            <li>It drafts a reply from your product info</li>
+            <li>You get a ping: “5 drafts waiting”</li>
+            <li>You approve and send</li>
+          </ol>
+          </div>
+          <p>Includes your product knowledge hub, plus the AI’s instructions and limits. All tested before handover.</p>
+          <!-- %20 means "space" in a web address. The text is a ready-written message. -->
+          <a class="button" href="https://wa.me/6598231872?text=Hi,%20I'm%20interested%20in%20workflow%20design">Chat with me about this</a>
+        </div>
+      </details>
+
+      <details class="card pale">
+        <summary>
+          <span class="label">02</span>
+          <span class="words">
+            <h2>System design</h2>
+            <p>All your tools joined up, so the whole business runs smoother.</p>
+          </span>
+        </summary>
+        <div class="inside">
+          <p>For example, the tools you already use:</p>
+          <svg class="orbit" viewBox="0 0 300 300" role="img" aria-label="Project hub in the middle, with inbox, calendar, customer list and invoices circling around it">
+            <circle class="glow" cx="150" cy="150" r="130"/><circle class="glow" cx="150" cy="150" r="82"/>
+            <circle class="ring" cx="150" cy="150" r="130"/><circle class="ring" cx="150" cy="150" r="82"/>
+            <!-- small dots that drift slowly around the rings -->
+            <g class="drift"><circle class="orange" cx="280" cy="150" r="6"/><circle class="blue-dot" cx="38" cy="85" r="4"/></g>
+            <g class="drift back"><circle class="yellow" cx="68" cy="150" r="7"/></g>
+            <circle class="hub" cx="150" cy="150" r="42"/>
+            <text class="hub-text" x="150" y="146">Project</text><text class="hub-text" x="150" y="166">hub</text>
+            <rect x="54" y="9" width="104" height="38" rx="19"/><text x="106" y="34">Calendar</text>
+            <rect x="164" y="68" width="78" height="38" rx="19"/><text x="203" y="93">Inbox</text>
+            <rect x="49" y="194" width="96" height="38" rx="19"/><text x="97" y="219">Invoices</text>
+            <rect x="147" y="244" width="136" height="38" rx="19"/><text x="215" y="269">Customer list</text>
+          </svg>
+          <p>Everything feeds into one home, where all your information lives.</p>
+          <a class="button" href="https://wa.me/6598231872?text=Hi,%20I'm%20interested%20in%20system%20design">Chat with me about this</a>
+        </div>
+      </details>
+    </section>
+
+    <!-- 4. About Jacqueline, typed on a sheet of paper -->
+    <section class="typed">
+      <div class="sheet">
+        <h2 class="scribble">Not a tech person?<br>Me neither.</h2>
+        <p>I don’t code. I still run my whole back office with AI.</p>
+        <p>You won’t need to either. I fit the setup into how you already work, so there’s nothing big to learn.</p>
+      </div>
+      <svg class="typewriter" viewBox="0 0 342 104" aria-hidden="true">
+        <g class="paper">
+          <path d="M8 12q0-5 5-5h10v24H13q-5 0-5-5zM334 12q0-5-5-5h-10v24h10q5 0 5-5z"/>
+          <path d="M23 5q148-3 296 0v28q-148 3-296 0z"/>
+          <path d="M46 33q125 3 250 0 10 1 13 12l17 57H16l17-57q3-11 13-12z"/>
+        </g>
+        <path d="M60 45q111 3 222 0M23 13q148-3 296 0"/>
+        <g class="paper">
+          <circle cx="75" cy="66" r="8"/><circle cx="107" cy="66" r="8"/><circle cx="139" cy="67" r="8"/><circle cx="171" cy="67" r="8"/><circle cx="203" cy="67" r="8"/><circle cx="235" cy="66" r="8"/><circle cx="267" cy="66" r="8"/>
+          <circle cx="59" cy="90" r="8"/><circle cx="91" cy="90" r="8"/><circle cx="123" cy="91" r="8"/><circle cx="155" cy="91" r="8"/><circle cx="187" cy="91" r="8"/><circle cx="219" cy="91" r="8"/><circle cx="251" cy="90" r="8"/><circle cx="283" cy="90" r="8"/>
+        </g>
+      </svg>
+    </section>
+
+    <p class="belief">AI should give you <span class="together">hours back,</span> not more to manage.</p>
+
+    <!-- 5. Substack -->
+    <section class="read">
+      <h2>New to AI? Start here.</h2>
+      <p>Practical tips and setups I actually use, to make everyday work easier.</p>
+      <a class="button" href="https://thehoursbackclub.substack.com">Substack</a>
+    </section>
+  </main>
+</body>
+</html>
