@@ -95,30 +95,6 @@ mark {
   box-shadow: 0 10px 22px -6px rgb(31 30 27 / 0.4);
 }
 
-/* The drawings */
-figure {
-  margin: 60px 0 0;
-}
-.doodle {
-  display: block;
-  width: 100%;
-  overflow: visible;
-}
-.doodle path, .doodle circle {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.doodle .paper, .doodle .paper path { fill: var(--page); }
-.doodle .ink { fill: var(--ink); }
-.doodle .dots { stroke-width: 4.5; }
-.doodle .alert { fill: var(--orange); }
-.doodle .paper .sticky { fill: var(--yellow); }
-.doodle .days { stroke-width: 2.6; }
-.doodle .busy { stroke: var(--orange); }
-
 /* Buttons: pill shaped, with a thin outline or solid blue */
 .button {
   display: block;
@@ -159,8 +135,8 @@ summary:focus-visible {
 .card { border-radius: 32px; }
 .blue {
   --words: var(--sheet);
-  /* butter yellow fading in from the top right corner */
-  background: radial-gradient(circle at 100% 0, #FBE37A 0, #F9E186 26px, #E9DCC0 48px, #B4C2EC 68px, #7E9CE8 86px, #4A74DE 106px, var(--blue) 132px) var(--blue);
+  /* cobalt melting into butter yellow, with soft cream in between so it never turns green */
+  background: linear-gradient(225deg, #FBE37A 0, #FBE68F 22px, #FAECB4 46px, #F6EEDA 72px, #DCE0EE 98px, #B3C3EF 124px, #86A2EA 150px, #5C82E2 178px, #3B67DB 208px, var(--blue) 244px) var(--blue);
   color: var(--sheet);
 }
 .blue summary::after {
@@ -192,7 +168,7 @@ summary {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 248px;
+  min-height: 212px;
   box-sizing: border-box;
   padding: 26px 24px 28px;
   border-radius: 32px;
@@ -283,39 +259,38 @@ details[open] summary::after {
 .steps li:last-child {
   padding-bottom: 0;
 }
-/* System diagram: watercolour dots joined by wavy ink lines */
-.paint {
+/* System diagram: fine rings that lean on each other, with the hub at the heart */
+.orbits {
   display: block;
   width: 100%;
-  margin: 14px 0 4px;
+  margin: 18px 0 6px;
   overflow: visible;
 }
-.paint .ink-line {
+.rings {
   fill: none;
-  stroke: var(--ink);
-  stroke-width: 1.3;
-  stroke-linecap: round;
+  stroke: var(--blue);
+  stroke-width: 0.9;
 }
-.paint g { mix-blend-mode: multiply; }
-.paint .cobalt { --wet: #2456D6; --rim: #153A9E; mix-blend-mode: normal; }
-.paint .orange { --wet: #EE7B4F; --rim: #D94A22; }
-.paint .yellow { --wet: #F9D65A; --rim: #E3A91C; }
-.paint g path { fill: var(--wet); }
-.paint .wash { opacity: 0.22; }
-.paint .body { opacity: 0.8; }
-.paint .cobalt .body { opacity: 0.96; }
-.paint g .edge { fill: none; stroke: var(--rim); stroke-width: 1.8; opacity: 0.45; }
-.paint g .bloom { fill: url(#light); }
-.paint .cobalt .bloom { opacity: 0.45; }
-.paint .cobalt .pool { fill: url(#deep-cobalt); }
-.paint .orange .pool { fill: url(#deep-orange); }
-.paint .yellow .pool { fill: url(#deep-yellow); }
-.paint text {
+.hub, .moon { fill: var(--blue); }
+.tools .o { fill: var(--orange); }
+.tools .y { fill: #F6CB3C; }
+.moon {
+  transform-origin: 207px 177px;
+  animation: circle 16s linear infinite;
+}
+.moon.slow { animation-duration: 28s; }
+@keyframes circle {
+  to { transform: rotate(360deg); }
+}
+.orbits text {
   fill: var(--ink);
-  font-size: 16px;
-  text-anchor: middle;
+  font-size: 16.5px;
+  paint-order: stroke;       /* a halo, so the rings don't run through the words */
+  stroke: var(--sheet);
+  stroke-width: 6px;
+  stroke-linejoin: round;
 }
-.paint .hub-text { fill: #fff; font-weight: 500; }
+.orbits .hub-text { fill: var(--blue); font-weight: 500; }
 
 /* The chat */
 .chat {
@@ -392,24 +367,16 @@ details[open] summary::after {
   width: 46px;
   height: 46px;
   border-radius: 50%;
-  background: var(--blue);
 }
-.send i {            /* the soft yellow blob, drifting like a lava lamp */
+.send::before {      /* cobalt melting into butter yellow, turning slowly so the colours drift all the way across */
+  content: "";
   position: absolute;
-  left: 3px;
-  top: 3px;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, var(--yellow) 25%, rgb(251 227 122 / 0.55) 55%, transparent);
-  transform: translate(-13px, 17px);
-  animation: lava 11s ease-in-out infinite;
+  inset: -12px;      /* 70px wide, so the middle of the gradient (35px) is the middle of the button */
+  background: linear-gradient(45deg, var(--blue) 50%, #5C82E2 57%, #B3C3EF 63%, #F6EEDA 69%, #FBE68F 75%, #FBE37A 80%);
+  animation: drift 16s linear infinite;
 }
-@keyframes lava {
-  0%, 100% { transform: translate(-13px, 17px) scale(1, 0.9); }
-  25% { transform: translate(-19px, -3px) scale(0.75, 1.15); }
-  50% { transform: translate(5px, -21px) scale(1.1, 0.8); }
-  75% { transform: translate(20px, 5px) scale(0.8, 1.1); }
+@keyframes drift {
+  to { transform: rotate(360deg); }
 }
 .send svg {
   position: relative;
@@ -422,15 +389,20 @@ details[open] summary::after {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+.send .edge {         /* a faint cobalt shadow, so the arrow shows on yellow too */
+  stroke: var(--blue);
+  stroke-width: 5.5;
+  opacity: 0.4;
+}
 
-/* The end of the page. Three quotes, five seconds each */
-.read {
-  margin-top: 80px;
-  text-align: left;
+/* Three quotes, five seconds each */
+.beliefs {
+  margin: 60px 0 0;
+  text-align: center;
 }
 .quotes {
   display: grid;
-  align-items: end;
+  align-items: center;
 }
 .quotes p {
   grid-area: 1 / 1;  /* all three sit in the same spot */
@@ -450,6 +422,7 @@ details[open] summary::after {
 }
 .count {
   display: flex;
+  justify-content: center;
   gap: 8px;
   margin-top: 18px;
 }
@@ -470,11 +443,12 @@ details[open] summary::after {
   100% { opacity: 1; }
 }
 
-/* The Hours Back Club, stacked as tall as it goes */
-.club {
-  position: relative;
-  margin-top: 56px;
+/* The end of the page: The Hours Back Club, stacked as tall as it goes */
+.read {
+  margin-top: 88px;
+  text-align: left;
 }
+.club { position: relative; }
 .club h2 {
   margin: 0 0 0 -4px;
   padding-bottom: 0.94em;  /* room for the stretch below */
@@ -540,5 +514,5 @@ details[open] summary::after {
 
 /* No movement for people who have asked their phone for less of it */
 @media (prefers-reduced-motion: reduce) {
-  .steps::after, .typing i, .send i, .quotes p, .count i { animation: none; }
+  .steps::after, .moon, .typing i, .send::before, .quotes p, .count i { animation: none; }
 }
