@@ -485,6 +485,7 @@ details[open] summary::after {
   line-height: 0.815;
   transform: scaleY(1.22);   /* makes the letters taller */
   transform-origin: 0 0;
+  pointer-events: none;      /* so the stretched title never catches taps meant for the link */
 }
 .badge {
   position: absolute;
@@ -518,6 +519,8 @@ details[open] summary::after {
   line-height: 1.55;
 }
 .join {
+  position: relative;
+  z-index: 1;
   display: flex;     /* the whole line can be tapped */
   gap: 10px;
   margin-top: 6px;
