@@ -11,7 +11,7 @@
   <!-- The fonts: Playfair Display (big words), DM Sans (small text), Reenie Beanie (handwriting) -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono&family=DM+Sans:wght@400;500&family=Playfair+Display:wght@400;500;900&family=Reenie+Beanie&display=swap">
   <!-- The styling file. Raise the v= number whenever style.css changes, so browsers fetch the new one -->
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <main>
@@ -66,8 +66,12 @@
           <p>For example, the tools you already use:</p>
           <svg class="orbits" viewBox="0 0 322 362" role="img" aria-label="Project hub at the centre, with calendar, inbox, customer lists, invoices, bookings and quotes on rings around it">
             <g class="rings"><ellipse cx="207" cy="177" rx="10" ry="10"/><ellipse cx="207" cy="177" rx="19" ry="19"/><ellipse cx="206" cy="177" rx="37" ry="37"/><ellipse cx="207" cy="177" rx="59" ry="59"/><ellipse cx="197" cy="187" rx="82" ry="74"/><ellipse cx="174" cy="172" rx="92" ry="157"/><ellipse cx="148" cy="174" rx="146" ry="108" transform="rotate(33 148 174)"/><ellipse cx="153" cy="189" rx="131" ry="86" transform="rotate(-32 153 189)"/></g>
-            <!-- two small dots that keep circling the hub -->
+            <!-- small dots that keep moving round the rings, some one way and some the other -->
             <circle class="moon" cx="244" cy="177" r="3"/><circle class="moon slow" cx="148" cy="177" r="3"/>
+            <g transform="translate(174 172) rotate(0)"><g class="tour" style="--a:92px;--b:157px;--t:46s;--from:-9s"><circle r="3"/></g></g>
+            <g transform="translate(148 174) rotate(33)"><g class="tour back" style="--a:146px;--b:108px;--t:58s;--from:-37s"><circle r="3"/></g></g>
+            <g transform="translate(153 189) rotate(-32)"><g class="tour" style="--a:131px;--b:86px;--t:52s;--from:-20s"><circle r="3"/></g></g>
+            <g transform="translate(197 187) rotate(0)"><g class="tour back" style="--a:82px;--b:74px;--t:38s;--from:-5s"><circle r="3"/></g></g>
             <circle class="hub" cx="207" cy="177" r="8"/>
             <text x="241.6" y="48.3" text-anchor="start">Calendar</text><text x="52.3" y="51.4" text-anchor="middle">Inbox</text><text x="105.2" y="197.2" text-anchor="end">Quotes</text><text x="248.3" y="302.6" text-anchor="middle">Bookings</text><text x="51.3" y="295.9" text-anchor="middle">Invoices</text><text x="174.0" y="354.0" text-anchor="middle">Customer lists</text><text class="hub-text" x="207" y="230" text-anchor="middle">Project hub</text>
             <g class="tools"><circle class="o" cx="230.6" cy="48.3" r="5.5"/><circle class="y" cx="58.3" cy="65.4" r="5.5"/><circle class="o" cx="115.2" cy="192.2" r="5.5"/><circle class="y" cx="246.3" cy="277.6" r="5.5"/><circle class="o" cx="49.3" cy="267.9" r="5.5"/><circle class="y" cx="174.0" cy="329.0" r="5.5"/></g>
@@ -92,9 +96,9 @@
     <section class="chat" aria-label="Not a tech person? Me neither.">
       <p class="bubble theirs">But I’m not a tech person</p>
       <p class="bubble mine first">Me neither</p>
-      <p class="bubble mine">I don’t code. I still run my whole back office with AI.</p>
+      <p class="bubble mine">I don’t code. I still run my<br> whole back office with AI.</p>
       <p class="bubble mine">You won’t need to either.</p>
-      <p class="bubble mine last">I fit the setup into how you already work, so there’s nothing big to learn.</p>
+      <p class="bubble mine last">I fit the setup into how you<br> already work, so there’s<br> nothing big to learn.</p>
       <p class="bubble theirs typing" aria-hidden="true"><i></i><i></i><i></i></p>
       <!-- Looks like a message box, but it's a link that opens WhatsApp -->
       <a class="message" href="https://wa.me/6598231872?text=Hi%20Jacqueline%2C%20I'd%20love%20to%20know%20more%20about%20what%20you%20can%20help%20me%20with." aria-label="Type your message to Jacqueline on WhatsApp">
