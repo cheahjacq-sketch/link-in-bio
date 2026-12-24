@@ -6,32 +6,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- The text shown in the browser tab -->
   <title>Jacqueline Cheah</title>
-  <!-- Connects this page to the styling file. Raise the v= number whenever style.css changes, so browsers fetch the new one -->
-  <!-- The three fonts: Playfair Display (headings), Reenie Beanie (handwriting) and DM Sans (small text) -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&family=Reenie+Beanie&family=Playfair+Display:wght@500;600&display=swap">
-  <link rel="stylesheet" href="style.css?v=10">
+  <!-- The fonts: Playfair Display (big words), DM Sans (small text), Reenie Beanie (handwriting) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono&family=DM+Sans:wght@400;500&family=Playfair+Display:wght@400;500;900&family=Reenie+Beanie&display=swap">
+  <!-- The styling file. Raise the v= number whenever style.css changes, so browsers fetch the new one -->
+  <link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
   <main>
-    <!-- 1. Photo -->
-    <img class="photo" src="photo.jpg" alt="Photo of Jacqueline Cheah">
+    <!-- 1. Photo, the hello and the headline -->
+    <header>
+      <div class="photo"><img src="photo.jpg" alt="Photo of Jacqueline Cheah"></div>
+      <p class="scribble hello">Hi, I'm Jacqueline</p>
+      <h1>Setting up<br> AI so you<br> get your<br> <mark>hours back</mark><br> from the<br> busywork.</h1>
+    </header>
 
-    <!-- 2. Handwritten hello, then one line about you -->
-    <p class="hello">Hi, I'm Jacqueline</p>
-    <h1>Setting up AI so you get your hours back from the busywork.</h1>
-
-    <!-- 3. Buttons and service cards. The address inside href="..." is where each one goes. -->
-    <div>
+    <!-- 2. WhatsApp -->
+    <section class="talk">
       <p class="scribble">Tell me what’s eating your time</p>
-      <a class="button main-button" href="https://wa.me/6598231872">WhatsApp</a>
+      <a class="button solid" href="https://wa.me/6598231872">WhatsApp</a>
+    </section>
 
-      <!-- A card: "summary" always shows, and the rest appears when it's tapped -->
-      <details class="card">
+    <!-- 3. Services: two cards, one above the other. "summary" always shows, and the rest appears when it's tapped -->
+    <section class="services">
+      <details class="card blue">
         <summary>
-          <h2>Workflow design</h2>
-          <p>One task, set up end to end, so it runs without you.</p>
+          <span class="label">01</span>
+          <span class="words">
+            <h2>Workflow<br> design</h2>
+          </span>
         </summary>
         <div class="inside">
+          <div class="panel">
           <p>For example, customer questions in your inbox:</p>
           <ol class="steps">
             <li>Customer asks how to wash a fabric</li>
@@ -40,46 +45,81 @@
             <li>You get a ping: “5 drafts waiting”</li>
             <li>You approve and send</li>
           </ol>
-          <p>Includes your product knowledge hub, plus the AI’s instructions and limits. All tested before handover.</p>
+          </div>
+          <p>One task, set up end to end, so it runs without you.</p>
           <!-- %20 means "space" in a web address. The text is a ready-written message. -->
-          <a class="button main-button" href="https://wa.me/6598231872?text=Hi,%20I'm%20interested%20in%20workflow%20design">Chat with me about this</a>
+          <a class="button" href="https://wa.me/6598231872?text=Hi,%20I'm%20interested%20in%20workflow%20design">Chat with me about this</a>
         </div>
       </details>
 
-      <details class="card">
+      <details class="card pale">
         <summary>
-          <h2>System design</h2>
-          <p>All your tools joined up, so the whole business runs smoother.</p>
+          <svg class="squiggle" viewBox="0 0 288 60" preserveAspectRatio="none" aria-hidden="true"><path d="M-4 34C22 10 40 14 54 32S88 56 104 34 90 4 80 20 104 56 134 44 166 14 190 30 226 58 250 46 274 36 292 44"/></svg>
+          <span class="label">02</span>
+          <span class="words">
+            <h2>System<br> design</h2>
+          </span>
         </summary>
         <div class="inside">
           <p>For example, the tools you already use:</p>
-          <svg class="wheel" viewBox="0 0 300 220" role="img" aria-label="Project hub in the middle, with inbox, calendar, customer list and invoices each linked to it">
-            <path d="M56 24 L150 110 M244 24 L150 110 M56 196 L150 110 M244 196 L150 110"/>
-            <rect x="1" y="4" width="110" height="40"/><text x="56" y="29">Inbox</text>
-            <rect x="189" y="4" width="110" height="40"/><text x="244" y="29">Calendar</text>
-            <rect x="1" y="176" width="110" height="40"/><text x="56" y="201">Customer list</text>
-            <rect x="189" y="176" width="110" height="40"/><text x="244" y="201">Invoices</text>
-            <g class="hub"><rect x="90" y="84" width="120" height="52"/><text x="150" y="115">Project hub</text></g>
+          <svg class="orbits" viewBox="0 0 322 362" role="img" aria-label="Project hub at the centre, with calendar, inbox, customer lists, invoices, bookings and quotes on rings around it">
+            <g class="rings"><ellipse cx="207" cy="177" rx="10" ry="10"/><ellipse cx="207" cy="177" rx="19" ry="19"/><ellipse cx="206" cy="177" rx="37" ry="37"/><ellipse cx="207" cy="177" rx="59" ry="59"/><ellipse cx="197" cy="187" rx="82" ry="74"/><ellipse cx="174" cy="172" rx="92" ry="157"/><ellipse cx="148" cy="174" rx="146" ry="108" transform="rotate(33 148 174)"/><ellipse cx="153" cy="189" rx="131" ry="86" transform="rotate(-32 153 189)"/></g>
+            <!-- small dots that keep moving round the rings, some one way and some the other -->
+            <circle class="moon" cx="244" cy="177" r="3"/><circle class="moon slow" cx="148" cy="177" r="3"/>
+            <g transform="translate(174 172) rotate(0)"><g class="tour" style="--a:92px;--b:157px;--t:46s;--from:-9s"><circle r="3"/></g></g>
+            <g transform="translate(148 174) rotate(33)"><g class="tour back" style="--a:146px;--b:108px;--t:58s;--from:-37s"><circle r="3"/></g></g>
+            <g transform="translate(153 189) rotate(-32)"><g class="tour" style="--a:131px;--b:86px;--t:52s;--from:-20s"><circle r="3"/></g></g>
+            <g transform="translate(197 187) rotate(0)"><g class="tour back" style="--a:82px;--b:74px;--t:38s;--from:-5s"><circle r="3"/></g></g>
+            <circle class="hub" cx="207" cy="177" r="8"/>
+            <text x="241.6" y="48.3" text-anchor="start">Calendar</text><text x="52.3" y="51.4" text-anchor="middle">Inbox</text><text x="105.2" y="197.2" text-anchor="end">Quotes</text><text x="248.3" y="302.6" text-anchor="middle">Bookings</text><text x="51.3" y="295.9" text-anchor="middle">Invoices</text><text x="174.0" y="354.0" text-anchor="middle">Customer lists</text><text class="hub-text" x="207" y="230" text-anchor="middle">Project hub</text>
+            <g class="tools"><circle class="o" cx="230.6" cy="48.3" r="5.5"/><circle class="y" cx="58.3" cy="65.4" r="5.5"/><circle class="o" cx="115.2" cy="192.2" r="5.5"/><circle class="y" cx="246.3" cy="277.6" r="5.5"/><circle class="o" cx="49.3" cy="267.9" r="5.5"/><circle class="y" cx="174.0" cy="329.0" r="5.5"/></g>
           </svg>
-          <p>Everything feeds into one home, where all your information lives.</p>
-          <a class="button main-button" href="https://wa.me/6598231872?text=Hi,%20I'm%20interested%20in%20system%20design">Chat with me about this</a>
+          <p>Your tools, connected, so one update moves everything else. You stay in the loop, and only step in where it needs you.</p>
+          <a class="button" href="https://wa.me/6598231872?text=Hi,%20I'm%20interested%20in%20system%20design">Chat with me about this</a>
         </div>
       </details>
+    </section>
 
-      <!-- About Jacqueline: always open -->
-      <section class="note">
-        <h2 class="scribble">Not a tech person? Me neither.</h2>
-        <p>I don’t code. I still run my whole back office with AI.</p>
-        <p>You won’t need to either. I fit the setup into how you already work, so there’s nothing big to learn.</p>
+    <!-- 4. Three quotes that take turns -->
+    <section class="beliefs">
+      <div class="quotes">
         <p>AI should give you hours back, not more to manage.</p>
-      </section>
+        <p>AI should help you focus, not pull you in ten directions.</p>
+        <p>AI should do the busywork, so you can do the real work.</p>
+      </div>
+      <div class="count" aria-hidden="true"><i></i><i></i><i></i></div>
+    </section>
 
-      <section class="note">
-        <h2 class="scribble">New to AI? Start here.</h2>
-        <p>Practical tips and setups I actually use, to make everyday work easier.</p>
-        <a class="button" href="https://thehoursbackclub.substack.com">Substack</a>
-      </section>
-    </div>
+    <!-- 5. About Jacqueline, as a chat. "theirs" is the visitor on the left, "mine" is Jacqueline on the right -->
+    <section class="chat" aria-label="Not a tech person? Me neither.">
+      <p class="bubble theirs">But I’m not a tech person</p>
+      <p class="bubble mine first">Me neither</p>
+      <p class="bubble mine">I don’t code. I still run my<br> whole back office with AI.</p>
+      <p class="bubble mine">You won’t need to either.</p>
+      <p class="bubble mine last">I fit the setup into how you<br> already work, so there’s<br> nothing big to learn.</p>
+      <p class="bubble theirs typing" aria-hidden="true"><i></i><i></i><i></i></p>
+      <!-- Looks like a message box, but it's a link that opens WhatsApp -->
+      <a class="message" href="https://wa.me/6598231872?text=Hi%20Jacqueline%2C%20I'd%20love%20to%20know%20more%20about%20what%20you%20can%20help%20me%20with." aria-label="Type your message to Jacqueline on WhatsApp">
+        <svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path class="wa-bubble" d="M3 21l1.3-4.7A9 9 0 1 1 7.7 19.7z"/><path class="wa-phone" d="M8.6 7.3c-.7.5-1.1 1.3-.9 2.3.6 3 3.7 6 6.7 6.6 1 .2 1.8-.2 2.3-.9.3-.5.2-.9-.2-1.1l-1.7-.9c-.4-.2-.7-.1-.9.2l-.5.6c-1.3-.6-2.4-1.7-3-3l.6-.5c.3-.2.4-.5.2-.9l-.9-1.7c-.2-.4-.6-.5-1.1-.2z"/></svg>
+        <span>Type your message...</span>
+        <b class="send">
+          <svg viewBox="0 0 44 44" aria-hidden="true"><path class="edge" d="M22 31V14M14.5 21.5L22 14l7.5 7.5"/><path d="M22 31V14M14.5 21.5L22 14l7.5 7.5"/></svg>
+        </b>
+      </a>
+    </section>
+
+    <!-- 6. Substack: The Hours Back Club, big -->
+    <section class="read">
+      <div class="club">
+        <h2>The<br> Hours<br> Back<br> Club</h2>
+        <p class="badge">
+          <svg viewBox="0 0 140 132" aria-hidden="true"><path d="M49.2 9.5C51.7 9.4 59.0 9.0 63.8 8.7C68.6 8.5 73.1 7.7 77.9 7.8C82.6 8.0 88.0 7.4 92.0 9.4C96.0 11.4 98.5 16.9 101.8 20.0C105.2 23.0 108.6 25.0 112.1 27.7C115.6 30.3 120.4 32.5 122.9 36.0C125.3 39.6 125.4 44.6 126.7 48.9C128.0 53.1 129.8 57.2 130.6 61.6C131.4 65.9 132.6 70.9 131.3 75.1C130.0 79.2 125.4 82.6 123.0 86.3C120.7 90.0 119.2 93.6 117.1 97.3C115.0 101.1 113.7 106.0 110.5 108.7C107.3 111.3 101.8 111.3 97.9 113.4C93.9 115.4 90.8 119.1 86.7 120.8C82.6 122.5 77.6 124.2 73.1 123.7C68.7 123.2 64.3 119.1 59.9 117.6C55.6 116.2 51.2 116.2 47.0 114.9C42.8 113.5 38.0 112.2 34.6 109.6C31.2 107.0 29.6 102.4 26.5 99.3C23.3 96.3 18.5 94.5 15.6 91.3C12.8 88.0 9.9 83.9 9.2 79.9C8.4 75.9 10.8 71.3 11.2 67.3C11.5 63.2 10.6 59.4 11.2 55.6C11.8 51.7 12.7 47.5 14.9 44.3C17.1 41.1 22.0 39.6 24.5 36.3C27.1 33.0 27.4 27.8 30.2 24.5C33.1 21.2 37.1 17.8 41.4 16.4C45.8 15.0 51.4 16.6 56.2 16.0C60.9 15.4 65.3 13.1 70.0 12.9C74.7 12.6 79.9 13.1 84.3 14.5C88.6 15.9 92.0 19.8 96.4 21.4C100.7 23.0 106.1 22.6 110.5 24.3C114.9 25.9 119.9 28.1 122.7 31.4C125.5 34.6 125.4 39.9 127.3 43.8C129.3 47.7 133.3 50.8 134.6 54.7C135.9 58.6 136.0 63.4 135.0 67.4C134.0 71.4 129.6 74.7 128.4 78.8C127.1 82.8 128.7 87.6 127.4 91.8C126.0 95.9 123.7 100.4 120.5 103.7C117.3 106.9 112.3 108.6 108.3 111.4C104.3 114.1 100.9 118.3 96.5 120.2C92.0 122.1 86.5 123.2 81.6 123.0C76.7 122.9 71.8 119.6 66.9 119.4C62.0 119.1 56.9 121.8 52.1 121.5C47.3 121.2 42.2 119.7 38.1 117.4C33.9 115.2 31.2 111.0 27.3 108.2C23.4 105.4 17.7 104.2 14.7 100.8C11.7 97.4 10.1 92.3 9.2 87.9C8.4 83.5 10.2 78.7 9.7 74.3C9.2 69.9 6.4 65.9 6.3 61.6C6.1 57.3 7.1 52.6 8.8 48.6C10.5 44.5 14.2 41.5 16.3 37.4C18.5 33.3 18.7 27.5 21.8 24.2C24.8 20.8 30.1 18.7 34.7 17.3C39.3 16.0 44.9 17.4 49.5 16.2C54.1 15.0 57.7 11.0 62.1 10.1C66.6 9.2 71.7 10.2 76.2 11.0C80.8 11.9 84.7 14.3 89.3 15.3C94.0 16.3 99.8 15.0 104.0 16.9C108.1 18.7 111.6 22.7 114.2 26.4C116.7 30.0 116.9 35.2 119.1 38.8C121.4 42.5 126.2 46.9 127.6 48.5"/></svg>
+          <span>New to<br> AI?<br> Start<br> here</span>
+        </p>
+      </div>
+      <p class="mono">Practical AI tips, all week long</p>
+      <a class="mono join" href="https://thehoursbackclub.substack.com"><span>&rarr;</span> <u>Join The Hours Back Club,<br> free on Substack</u></a>
+    </section>
   </main>
 </body>
 </html>
