@@ -1,0 +1,541 @@
+/* The colours, kept in one place so they're easy to swap */
+:root {
+  --page: #F3EFE6;    /* warm off-white */
+  --sheet: #FFFDF8;   /* the pale card and chat bubbles */
+  --blue: #2456D6;    /* cobalt */
+  --orange: #D94A22;  /* handwriting and squiggles */
+  --yellow: #FBE37A;  /* small touches only */
+  --ink: #1F1E1B;     /* drawings and small text */
+}
+
+/* The whole page */
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 16px/1.45 "DM Sans", sans-serif;
+  text-align: center;
+}
+
+/* The column that holds everything */
+main {
+  max-width: 400px;   /* never wider than this */
+  margin: 0 auto;     /* "auto" centres it left to right */
+  padding: 16px 24px 48px;
+}
+
+/* The big magazine words */
+h1, h2, .belief {
+  margin: 0;
+  color: var(--blue);
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+  text-wrap: balance;  /* keeps the lines a similar length */
+}
+h1 {
+  font-size: clamp(37px, 11.76vw, 53px);
+  line-height: 1;
+}
+h2 {
+  font-size: clamp(29px, 9vw, 34px);
+}
+p {
+  margin: 0;
+  text-wrap: balance;
+}
+
+/* Tiny capital labels */
+.label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* The highlighter stroke behind "hours back" */
+mark {
+  padding: 0 0.08em;
+  margin: 0 -0.08em;
+  background: linear-gradient(177deg, transparent 30%, var(--yellow) 32%, var(--yellow) 88%, transparent 90%);
+  color: inherit;
+  white-space: nowrap;
+}
+
+/* The handwriting */
+.scribble {
+  color: var(--orange);
+  font-family: "Reenie Beanie", cursive;
+  font-size: clamp(27px, 8.4vw, 34px);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  transform: rotate(-2deg);
+}
+.hello {
+  margin: 11px 0 3px;
+  font-size: 34px;
+}
+
+/* The photo: a rounded square with a soft shadow */
+.photo {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  margin: 0 auto;
+}
+.photo img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 24px;
+  object-fit: cover;
+  box-shadow: 0 10px 22px -6px rgb(31 30 27 / 0.4);
+}
+
+/* The drawings */
+figure {
+  margin: 60px 0 0;
+}
+.doodle {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.doodle path, .doodle circle {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.doodle .paper, .doodle .paper path { fill: var(--page); }
+.doodle .ink { fill: var(--ink); }
+.doodle .dots { stroke-width: 4.5; }
+.doodle .alert { fill: var(--orange); }
+.doodle .paper .sticky { fill: var(--yellow); }
+.doodle .days { stroke-width: 2.6; }
+.doodle .busy { stroke: var(--orange); }
+
+/* Buttons: pill shaped, with a thin outline or solid blue */
+.button {
+  display: block;
+  margin-top: 24px;
+  padding: 15px 8px;
+  border: 1px solid var(--blue);
+  border-radius: 99px;
+  color: var(--blue);
+  font-size: 16px;
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;  /* removes the link underline */
+}
+.solid,
+.button:hover {
+  background: var(--blue);
+  color: var(--sheet);
+}
+.button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+.talk {
+  margin-top: 15px;
+}
+.talk .button {
+  margin-top: 14px;
+}
+
+/* Services: two cards, one above the other */
+.services {
+  display: grid;
+  gap: 12px;
+  margin-top: 28px;
+  text-align: left;
+}
+.card { border-radius: 32px; }
+.blue {
+  --words: var(--sheet);
+  /* butter yellow fading in from the top right corner */
+  background: radial-gradient(circle at 100% 0, #FBE37A 0, #F9E186 26px, #E9DCC0 48px, #B4C2EC 68px, #7E9CE8 86px, #4A74DE 106px, var(--blue) 132px) var(--blue);
+  color: var(--sheet);
+}
+.blue summary::after {
+  background: var(--sheet);
+  border-color: var(--sheet);
+  color: var(--blue);
+}
+.squiggle {          /* the faint orange line across the pale card */
+  position: absolute;
+  left: 0;
+  top: 33px;
+  width: 100%;
+  height: 46px;
+  fill: none;
+  stroke: var(--orange);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  opacity: 0.45;
+}
+.squiggle path { vector-effect: non-scaling-stroke; }
+.words, .card .label { position: relative; }
+.pale {
+  --words: var(--blue);
+  background: var(--sheet);
+  box-shadow: inset 0 0 0 1px rgb(31 30 27 / 0.1);
+}
+summary {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 248px;
+  box-sizing: border-box;
+  padding: 26px 24px 28px;
+  border-radius: 32px;
+  cursor: pointer;
+  list-style: none;  /* hides the browser's own little arrow */
+  -webkit-tap-highlight-color: transparent;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+.card .label, .card h2 {
+  color: var(--words);
+}
+.card h2 {
+  font-size: clamp(36px, 11vw, 44px);
+}
+summary p {
+  margin-top: 12px;
+}
+summary::after {     /* the round + button */
+  content: "+";
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  box-sizing: border-box;
+  border: 1px solid var(--words);
+  border-radius: 50%;
+  color: var(--words);
+  font-size: 24px;
+  line-height: 36px;
+  text-align: center;
+}
+details[open] summary::after {
+  content: "−";
+}
+.inside {
+  padding: 0 16px 16px;
+}
+.inside > p {
+  margin: 16px 8px 0;
+}
+.blue .button {
+  border-color: var(--sheet);
+  background: var(--sheet);
+  color: var(--blue);
+}
+.pale .button {
+  background: var(--blue);
+  color: var(--sheet);
+}
+
+/* Workflow diagram: steps beside a line that deepens from light blue to cobalt */
+.panel {
+  padding: 20px 16px 22px;
+  border-radius: 22px;
+  background: var(--page);
+  color: var(--ink);
+}
+.steps {
+  position: relative;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.steps::before, .steps::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 8px;
+  bottom: 8px;
+  width: 8px;
+  border-radius: 8px;
+  background: linear-gradient(#A9C6FB, var(--blue));
+}
+.steps::after {      /* a soft light that moves down the line */
+  background: linear-gradient(transparent, rgb(255 253 248 / 0.75), transparent) no-repeat 0 -40% / 100% 30%;
+  animation: flow 3.5s ease-in-out infinite;
+}
+@keyframes flow {
+  to { background-position: 0 140%; }
+}
+.steps li {
+  position: relative;
+  padding: 0 0 22px 28px;
+}
+.steps li:last-child {
+  padding-bottom: 0;
+}
+/* System diagram: watercolour dots joined by wavy ink lines */
+.paint {
+  display: block;
+  width: 100%;
+  margin: 14px 0 4px;
+  overflow: visible;
+}
+.paint .ink-line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+}
+.paint g { mix-blend-mode: multiply; }
+.paint .cobalt { --wet: #2456D6; --rim: #153A9E; mix-blend-mode: normal; }
+.paint .orange { --wet: #EE7B4F; --rim: #D94A22; }
+.paint .yellow { --wet: #F9D65A; --rim: #E3A91C; }
+.paint g path { fill: var(--wet); }
+.paint .wash { opacity: 0.22; }
+.paint .body { opacity: 0.8; }
+.paint .cobalt .body { opacity: 0.96; }
+.paint g .edge { fill: none; stroke: var(--rim); stroke-width: 1.8; opacity: 0.45; }
+.paint g .bloom { fill: url(#light); }
+.paint .cobalt .bloom { opacity: 0.45; }
+.paint .cobalt .pool { fill: url(#deep-cobalt); }
+.paint .orange .pool { fill: url(#deep-orange); }
+.paint .yellow .pool { fill: url(#deep-yellow); }
+.paint text {
+  fill: var(--ink);
+  font-size: 16px;
+  text-anchor: middle;
+}
+.paint .hub-text { fill: #fff; font-weight: 500; }
+
+/* The chat */
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 64px;
+}
+.bubble {
+  box-sizing: border-box;
+  max-width: 82%;
+  padding: 11px 16px 12px;
+  border-radius: 22px;
+  text-align: left;
+  text-wrap: pretty;
+}
+.theirs {
+  align-self: flex-start;
+  border-bottom-left-radius: 6px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgb(31 30 27 / 0.1);
+}
+.mine {
+  align-self: flex-end;
+  border-top-right-radius: 6px;
+  border-bottom-right-radius: 6px;
+  background: var(--blue);
+  color: var(--sheet);
+}
+.first { margin-top: 8px; border-top-right-radius: 22px; }
+.last { border-bottom-right-radius: 22px; }
+.typing {
+  display: flex;
+  gap: 5px;
+  margin-top: 8px;
+  padding: 17px 18px;
+}
+.typing i {          /* the three typing dots */
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink);
+  opacity: 0.35;
+  animation: typing 1.4s ease-in-out infinite;
+}
+.typing i:nth-child(2) { animation-delay: 0.18s; }
+.typing i:nth-child(3) { animation-delay: 0.36s; }
+@keyframes typing {
+  0%, 60%, 100% { transform: none; opacity: 0.35; }
+  30% { transform: translateY(-4px); opacity: 0.8; }
+}
+.message {           /* a link that looks like a message box */
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 6px 6px 6px 16px;
+  border-radius: 99px;
+  background: #fff;
+  border: 1.5px solid var(--blue);
+  color: #5F5C55;
+  text-align: left;
+  text-decoration: none;
+}
+.message span { flex: 1; white-space: nowrap; }
+.message:active { transform: scale(0.98); }
+.message:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.wa { width: 26px; height: 26px; }
+.wa-bubble { fill: none; stroke: #1FA855; stroke-width: 1.8; stroke-linejoin: round; }
+.wa-phone { fill: #1FA855; }
+.send {
+  position: relative;
+  overflow: hidden;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+.send i {            /* the soft yellow blob, drifting like a lava lamp */
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--yellow) 25%, rgb(251 227 122 / 0.55) 55%, transparent);
+  transform: translate(-13px, 17px);
+  animation: lava 11s ease-in-out infinite;
+}
+@keyframes lava {
+  0%, 100% { transform: translate(-13px, 17px) scale(1, 0.9); }
+  25% { transform: translate(-19px, -3px) scale(0.75, 1.15); }
+  50% { transform: translate(5px, -21px) scale(1.1, 0.8); }
+  75% { transform: translate(20px, 5px) scale(0.8, 1.1); }
+}
+.send svg {
+  position: relative;
+  display: block;
+}
+.send path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The end of the page. Three quotes, five seconds each */
+.read {
+  margin-top: 80px;
+  text-align: left;
+}
+.quotes {
+  display: grid;
+  align-items: end;
+}
+.quotes p {
+  grid-area: 1 / 1;  /* all three sit in the same spot */
+  color: var(--orange);
+  font-family: "Reenie Beanie", cursive;
+  font-size: clamp(34px, 10.3vw, 42px);
+  line-height: 0.92;
+  text-wrap: balance;
+  animation: quote 15s linear infinite;
+}
+.quotes p:nth-child(2) { opacity: 0; animation-delay: -10s; }
+.quotes p:nth-child(3) { opacity: 0; animation-delay: -5s; }
+@keyframes quote {
+  0%, 30% { opacity: 1; }
+  32%, 98% { opacity: 0; }
+  100% { opacity: 1; }
+}
+.count {
+  display: flex;
+  gap: 8px;
+  margin-top: 18px;
+}
+.count i {           /* the dot for the quote that's showing is solid */
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--orange);
+  opacity: 0.25;
+  animation: count 15s linear infinite;
+}
+.count i:nth-child(1) { opacity: 1; }
+.count i:nth-child(2) { animation-delay: -10s; }
+.count i:nth-child(3) { animation-delay: -5s; }
+@keyframes count {
+  0%, 31% { opacity: 1; }
+  33%, 98% { opacity: 0.25; }
+  100% { opacity: 1; }
+}
+
+/* The Hours Back Club, stacked as tall as it goes */
+.club {
+  position: relative;
+  margin-top: 56px;
+}
+.club h2 {
+  margin: 0 0 0 -4px;
+  padding-bottom: 0.94em;  /* room for the stretch below */
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(94px, 30.8vw, 136px);
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: 0.815;
+  transform: scaleY(1.22);   /* makes the letters taller */
+  transform-origin: 0 0;
+}
+.badge {
+  position: absolute;
+  right: -6px;
+  top: -20px;
+  width: clamp(106px, 33vw, 140px);
+  transform: rotate(9deg);
+}
+.badge svg {
+  display: block;
+  overflow: visible;
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+.badge span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  color: var(--blue);
+  font-family: "Reenie Beanie", cursive;
+  font-size: clamp(24px, 7.5vw, 31px);
+  line-height: 0.72;
+  text-align: center;
+}
+.mono {
+  font-family: "DM Mono", ui-monospace, Menlo, monospace;
+  font-size: clamp(14px, 4vw, 16px);
+  line-height: 1.55;
+}
+.join {
+  display: flex;     /* the whole line can be tapped */
+  gap: 10px;
+  margin-top: 6px;
+  padding: 12px 0;
+  color: var(--blue);
+  text-decoration: none;
+}
+.join u { text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.join:active { opacity: 0.7; }
+.join:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+/* Very small phones: keep the chat button on one line */
+@media (max-width: 359px) {
+  .card .button { font-size: 15px; padding-left: 4px; padding-right: 4px; }
+  .message { gap: 7px; padding-left: 12px; font-size: 14px; }
+}
+
+/* No movement for people who have asked their phone for less of it */
+@media (prefers-reduced-motion: reduce) {
+  .steps::after, .typing i, .send i, .quotes p, .count i { animation: none; }
+}
